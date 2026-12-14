@@ -1,8 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Wifi Hotspot
-Comment=feature-rich wifi hotspot creator
+Name=Wi-Fi Hotspot
+Name[zh_CN]=Wi-Fi 热点
+Comment=Feature-rich Wi-Fi hotspot creator for Linux
 Comment[de]=Funktionsreicher WLAN-Hotspot-Ersteller
+Comment[zh_CN]=功能丰富的 Linux Wi-Fi 热点创建工具
 Icon=wihotspot
 Exec=sh -c 'env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY /usr/bin/wihotspot'
 Terminal=false

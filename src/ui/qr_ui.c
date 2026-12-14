@@ -28,13 +28,18 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
  */
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
 #include "qr_ui.h"
+
+#ifndef GETTEXT_PACKAGE
+#define GETTEXT_PACKAGE "wihotspot"
+#endif
 
 void open_qr(GtkWidget *widget, gpointer parent_window, char *image_path) {
     (void) widget;
     GError *error = NULL;
     GtkBuilder *builder = gtk_builder_new();
+    gtk_builder_set_translation_domain(builder, GETTEXT_PACKAGE);
 
     if (!gtk_builder_add_from_resource(builder, "/org/gtk/wihotspot/qr.glade", &error)) {
         g_warning("Failed to load qr.glade: %s", error ? error->message : "unknown error");
@@ -45,16 +50,12 @@ void open_qr(GtkWidget *widget, gpointer parent_window, char *image_path) {
 
     GtkWindow *dialog = GTK_WINDOW(gtk_builder_get_object(builder, "dialog_qr"));
     GtkPicture *qr_picture = GTK_PICTURE(gtk_builder_get_object(builder, "image_qr"));
-    GtkButton *close_btn = GTK_BUTTON(gtk_builder_get_object(builder, "button_qr_close"));
 
     if (qr_picture != NULL && image_path != NULL) {
         gtk_picture_set_filename(qr_picture, image_path);
     }
 
     if (dialog != NULL) {
-        if (close_btn != NULL) {
-            g_signal_connect_swapped(close_btn, "clicked", G_CALLBACK(gtk_window_destroy), dialog);
-        }
         if (parent_window != NULL && GTK_IS_WINDOW(parent_window)) {
             gtk_window_set_transient_for(dialog, GTK_WINDOW(parent_window));
         }

@@ -1,0 +1,238 @@
+# Simplified Chinese translation for Linux Wi-Fi Hotspot (wihotspot)
+# Copyright (C) 2026 Lymeeee
+# This file is distributed under the same license as the linux-wifi-hotspot package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: linux-wifi-hotspot 5.0.0\n"
+"POT-Creation-Date: 2026-12-14 13:00+0800\n"
+"PO-Revision-Date: 2026-12-14 13:00+0800\n"
+"Last-Translator: Lymeeee\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Main Window & HeaderBar
+msgid "Wi-Fi Hotspot"
+msgstr "Wi-Fi 热点"
+
+msgid "Checking status…"
+msgstr "正在检查状态…"
+
+msgid "Show QR Code"
+msgstr "显示二维码"
+
+msgid "QR Code"
+msgstr "二维码"
+
+msgid "About"
+msgstr "关于"
+
+#. Hotspot group
+msgid "Hotspot"
+msgstr "热点设置"
+
+msgid "Configure your Wi-Fi access point"
+msgstr "配置你的 Wi-Fi 无线热点"
+
+msgid "Network Name (SSID)"
+msgstr "网络名称 (SSID)"
+
+msgid "Open Network"
+msgstr "开放网络"
+
+msgid "Allow connections without a password"
+msgstr "允许设备无需密码直接连接"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Wi-Fi Interface"
+msgstr "Wi-Fi 网卡"
+
+msgid "Internet Interface"
+msgstr "互联网出口网卡"
+
+#. Advanced group
+msgid "Advanced"
+msgstr "高级"
+
+msgid "Advanced Settings"
+msgstr "高级设置"
+
+msgid "Band, channel, MAC address, and 802.11 options"
+msgstr "频段、信道、MAC 地址与 802.11 协议选项"
+
+msgid "Frequency Band"
+msgstr "频段"
+
+msgid "Auto"
+msgstr "自动"
+
+msgid "2.4 GHz"
+msgstr "2.4 GHz"
+
+msgid "5 GHz"
+msgstr "5 GHz"
+
+msgid "Hidden Network"
+msgstr "隐藏网络"
+
+msgid "Use PSK"
+msgstr "使用 PSK"
+
+msgid "No Virtual Interface"
+msgstr "不创建虚拟网卡"
+
+msgid "Do not create a virtual interface"
+msgstr "直接使用物理网卡而不创建虚拟接口"
+
+msgid "No Haveged"
+msgstr "禁用 Haveged"
+
+msgid "Random MAC Address"
+msgstr "随机 MAC 地址"
+
+msgid "Set MAC Address"
+msgstr "自定义 MAC 地址"
+
+msgid "MAC Address"
+msgstr "MAC 地址"
+
+msgid "Custom Channel"
+msgstr "自定义信道"
+
+msgid "Channel"
+msgstr "信道"
+
+msgid "Custom Gateway"
+msgstr "自定义网关"
+
+msgid "Gateway IP"
+msgstr "网关 IP"
+
+msgid "MAC Filter"
+msgstr "MAC 地址过滤"
+
+msgid "Allowed MAC Addresses (one per line)"
+msgstr "允许连接的 MAC 地址（每行一个）"
+
+msgid "IEEE 802.11n"
+msgstr "IEEE 802.11n"
+
+msgid "IEEE 802.11ac"
+msgstr "IEEE 802.11ac"
+
+msgid "IEEE 802.11ax"
+msgstr "IEEE 802.11ax"
+
+#. Connected devices group
+msgid "Connected Devices"
+msgstr "已连接设备"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Device List"
+msgstr "设备列表"
+
+msgid "View clients connected to the hotspot"
+msgstr "查看当前连接到热点的客户端设备"
+
+msgid "#"
+msgstr "序号"
+
+msgid "Hostname"
+msgstr "主机名"
+
+msgid "IP"
+msgstr "IP 地址"
+
+msgid "MAC"
+msgstr "MAC 地址"
+
+#. Diagnostics / Log group
+msgid "Diagnostics"
+msgstr "诊断"
+
+msgid "Output Log"
+msgstr "运行日志"
+
+msgid "View create_ap output and error details"
+msgstr "查看 create_ap 的输出与错误详情"
+
+#. Bottom action buttons
+msgid "Stop Hotspot"
+msgstr "停止热点"
+
+msgid "Create Hotspot"
+msgstr "创建热点"
+
+#. QR dialog
+msgid "Scan to connect to this Wi-Fi hotspot"
+msgstr "扫描二维码连接此 Wi-Fi 热点"
+
+#. About dialog
+msgid "Linux Wi-Fi Hotspot"
+msgstr "Linux Wi-Fi 热点"
+
+msgid "© lakinduakash 2024"
+msgstr "© lakinduakash 2024"
+
+msgid "Feature-rich Wi-Fi hotspot creator for Linux"
+msgstr "功能丰富的 Linux Wi-Fi 热点创建工具"
+
+msgid "Project Homepage"
+msgstr "项目主页"
+
+#. Runtime status & validation messages
+msgid "SSID must not be empty"
+msgstr "网络名称 (SSID) 不能为空"
+
+msgid "Password must contain at least 8 characters"
+msgstr "密码长度至少需要 8 位字符"
+
+msgid "Invalid channel number"
+msgstr "无效的信道号"
+
+msgid "Channel must be 1–11"
+msgstr "2.4 GHz 信道必须在 1–11 之间"
+
+msgid "Channel must be 1–196"
+msgstr "5 GHz 信道必须在 1–196 之间"
+
+msgid "Invalid MAC address"
+msgstr "无效的 MAC 地址"
+
+msgid "Invalid gateway IP address"
+msgstr "无效的网关 IP 地址"
+
+msgid "Please select Wi-Fi and Internet interfaces"
+msgstr "请选择 Wi-Fi 网卡和互联网出口网卡"
+
+msgid "Could not start the hotspot. Check the Output Log for details."
+msgstr "无法启动热点，请展开运行日志查看详情。"
+
+msgid "Could not write the configuration file"
+msgstr "无法写入配置文件"
+
+msgid "Some inputs are not valid!"
+msgstr "部分输入项无效，请检查后重试"
+
+msgid "Starting hotspot…"
+msgstr "正在启动热点…"
+
+msgid "Stopping…"
+msgstr "正在停止…"
+
+msgid "Getting running info…"
+msgstr "正在获取运行状态…"
+
+msgid "Running (PID: %s)"
+msgstr "运行中 (PID: %s)"
+
+msgid "Not running"
+msgstr "未运行"

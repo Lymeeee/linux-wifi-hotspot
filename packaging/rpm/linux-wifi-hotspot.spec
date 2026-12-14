@@ -1,7 +1,7 @@
 Name:           linux-wifi-hotspot
 Version:        5.0.0
-Release:        2%{?dist}
-Summary:        Feature-rich WiFi hotspot creator for Linux (GTK4)
+Release:        3%{?dist}
+Summary:        Feature-rich WiFi hotspot creator for Linux (GTK4 / libadwaita)
 
 License:        BSD-2-Clause
 URL:            https://github.com/Lymeeee/linux-wifi-hotspot
@@ -10,8 +10,10 @@ Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
+BuildRequires:  gettext
 BuildRequires:  glib2-devel
 BuildRequires:  pkgconfig(gtk4)
+BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(libqrencode)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  systemd-rpm-macros
@@ -71,11 +73,16 @@ make install DESTDIR=%{buildroot} PREFIX=%{_prefix}
 %{_datadir}/icons/hicolor/256x256/apps/wihotspot.png
 %{_datadir}/icons/hicolor/512x512/apps/wihotspot.png
 %{_datadir}/icons/hicolor/scalable/apps/wihotspot.svg
+%{_datadir}/locale/zh_CN/LC_MESSAGES/wihotspot.mo
 %{_datadir}/pixmaps/wihotspot.png
 %{_datadir}/polkit-1/actions/org.opensuse.policykit.wihotspot.policy
 %{_datadir}/polkit-1/rules.d/90-org.opensuse.policykit.wihotspot.rules
 
 %changelog
+* Mon Dec 14 2026 Lymeeee <Lymeeee@users.noreply.github.com> - 5.0.0-3
+- Redesign GUI with libadwaita (GNOME/Nautilus style)
+- Add gettext i18n and Simplified Chinese (zh_CN) translation
+
 * Mon Dec 14 2026 Lymeeee <Lymeeee@users.noreply.github.com> - 5.0.0-2
 - Fix GTK4 <layout> element placement in wifih.ui
 

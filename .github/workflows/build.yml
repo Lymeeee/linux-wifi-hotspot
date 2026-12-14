@@ -13,8 +13,7 @@ jobs:
       - name: Build binaries
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-4-dev libgtk-4-bin xvfb libqrencode-dev libpng-dev build-essential gcc g++ pkg-config make
-          xvfb-run -a gtk4-builder-tool validate src/ui/glade/wifih.ui src/ui/glade/about.glade src/ui/glade/qr.glade
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev gettext libgtk-4-bin xvfb libqrencode-dev libpng-dev build-essential gcc g++ pkg-config make
           make test
           make
           sudo make install

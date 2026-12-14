@@ -25,14 +25,24 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <locale.h>
+#include <libintl.h>
 #include "ui.h"
 
+#ifndef GETTEXT_PACKAGE
+#define GETTEXT_PACKAGE "wihotspot"
+#endif
+
+#ifndef LOCALEDIR
+#define LOCALEDIR "/usr/share/locale"
+#endif
 
 int main(int argc, char *argv[]) {
+    setlocale(LC_ALL, "");
+    bindtextdomain(GETTEXT_PACKAGE, LOCALEDIR);
+    bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
+    textdomain(GETTEXT_PACKAGE);
 
     g_set_prgname("wihotspot");
     return initUi(argc, argv);
 }
-
-
-

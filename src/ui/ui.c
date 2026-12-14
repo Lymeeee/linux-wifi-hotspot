@@ -28,7 +28,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
  */
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
+#include <glib/gi18n.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -41,26 +42,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "about_ui.h"
 #include "qr_ui.h"
 
+#ifndef GETTEXT_PACKAGE
+#define GETTEXT_PACKAGE "wihotspot"
+#endif
+
 #define BUFSIZE 512
 #define CMD_BUFSIZE 2304
 #define AP_ENABLED "AP-ENABLED"
-
-#define INSTALL_PATH_PREFIX "/usr/share/wihotspot"
-#define ERROR_SSID_MSG "SSID must not empty"
-#define ERROR_PASS_MSG "Password must contain 8 characters"
-#define ERROR_CHANNEL_MSG "Invalid channel number"
-#define ERROR_CHANNEL_MSG_2 "Channel must be 1-11"
-#define ERROR_CHANNEL_MSG_5 "Channel must be 1-196"
-#define ERROR_MAC_MSG "Invalid Mac address"
-#define ERROR_GATEWAY_MSG "Invalid gateway IP address"
-#define ERROR_IFACE_MSG "Please select WiFi and Internet interfaces"
-#define ERROR_START_MSG "Could not start the hotspot. Run wihotspot from a terminal for details."
-#define ERROR_CONFIG_MSG "Could not write the configuration file"
 
 #define DEFAULT_GATEWAY_IP "192.168.12.1"
 
 static GtkBuilder *builder;
 static GtkWindow *window;
+static AdwWindowTitle *window_title;
 static GtkButton *button_create_hp;
 static GtkButton *button_stop_hp;
 static GtkButton *button_about;
@@ -70,45 +64,39 @@ static GtkButton *button_refresh;
 static GtkGrid *grid_devices;
 static PtrToNode device_list;
 
-static GtkEntry *entry_ssd;
-static GtkEntry *entry_pass;
-static GtkEntry *entry_mac;
-static GtkEntry *entry_channel;
-static GtkEntry *entry_gateway;
+static AdwEntryRow *entry_ssd;
+static AdwPasswordEntryRow *entry_pass;
+static AdwEntryRow *entry_mac;
+static AdwEntryRow *entry_channel;
+static AdwEntryRow *entry_gateway;
 static GtkTextView *tv_mac_filter;
 
 static GtkTextBuffer *buffer_mac_filter;
 
-static GtkDropDown *combo_wifi;
-static GtkDropDown *combo_internet;
-static GtkStringList *model_wifi;
-static GtkStringList *model_internet;
+static AdwComboRow *combo_wifi;
+static AdwComboRow *combo_internet;
+static AdwComboRow *combo_freq;
 static gboolean wifi_selected_from_config = FALSE;
 static gboolean inet_selected_from_config = FALSE;
 
-static GtkCheckButton *rb_freq_auto;
-static GtkCheckButton *rb_freq_2;
-static GtkCheckButton *rb_freq_5;
-
-static GtkCheckButton *cb_hidden;
-static GtkCheckButton *cb_no_haveged;
-static GtkCheckButton *cb_psk;
-static GtkCheckButton *cb_gateway;
-static GtkCheckButton *cb_mac;
-static GtkCheckButton *cb_random_mac;
-static GtkCheckButton *cb_novirt;
-static GtkCheckButton *cb_channel;
-static GtkCheckButton *cb_open;
-static GtkCheckButton *cb_mac_filter;
-static GtkCheckButton *cb_ieee80211n;
-static GtkCheckButton *cb_ieee80211ac;
-static GtkCheckButton *cb_ieee80211ax;
+static AdwSwitchRow *cb_hidden;
+static AdwSwitchRow *cb_no_haveged;
+static AdwSwitchRow *cb_psk;
+static AdwSwitchRow *cb_gateway;
+static AdwSwitchRow *cb_mac;
+static AdwSwitchRow *cb_random_mac;
+static AdwSwitchRow *cb_novirt;
+static AdwSwitchRow *cb_channel;
+static AdwSwitchRow *cb_open;
+static AdwSwitchRow *cb_mac_filter;
+static AdwSwitchRow *cb_ieee80211n;
+static AdwSwitchRow *cb_ieee80211ac;
+static AdwSwitchRow *cb_ieee80211ax;
 
 static GtkProgressBar *progress_bar;
 
-static GtkLabel *label_status;
 static GtkTextView *textview_log;
-static GtkExpander *expander_log;
+static AdwExpanderRow *expander_log;
 static GtkLabel *label_input_error;
 
 static GtkCssProvider *provider;
@@ -132,16 +120,17 @@ static void *stopHp(void *pid_ptr);
 static int init_config_val_input(ConfigValues *cv);
 static gboolean validator(ConfigValues *cv);
 static void set_error_text(const char *text);
+static void set_status_text(const char *text);
 static void show_shell_error(const char *fallback);
 static void expand_log(void);
 static void set_connected_devices_label(void);
 static void on_refresh_clicked(GtkWidget *widget, gpointer data);
-static void on_cb_open_toggle(GtkCheckButton *widget, gpointer data);
-static void on_cb_mac_toggle(GtkCheckButton *widget, gpointer data);
-static void on_cb_random_mac_toggle(GtkCheckButton *widget, gpointer data);
-static void on_cb_channel_toggle(GtkCheckButton *widget, gpointer data);
-static void on_cb_mac_filter_toggle(GtkCheckButton *widget, gpointer data);
-static void on_cb_gateway_toggle(GtkCheckButton *widget, gpointer data);
+static void on_cb_open_toggle(GObject *obj, GParamSpec *pspec, gpointer data);
+static void on_cb_mac_toggle(GObject *obj, GParamSpec *pspec, gpointer data);
+static void on_cb_random_mac_toggle(GObject *obj, GParamSpec *pspec, gpointer data);
+static void on_cb_channel_toggle(GObject *obj, GParamSpec *pspec, gpointer data);
+static void on_cb_mac_filter_toggle(GObject *obj, GParamSpec *pspec, gpointer data);
+static void on_cb_gateway_toggle(GObject *obj, GParamSpec *pspec, gpointer data);
 static void clear_connecetd_devices_list(void);
 
 /* Main-loop marshalling helpers for worker threads */
@@ -192,24 +181,24 @@ static void on_create_hp_clicked(GtkWidget *widget, gpointer data) {
     (void) data;
 
     if (init_config_val_input(&configValues) != 0) {
-        set_error_text(ERROR_IFACE_MSG);
+        set_error_text(_("Please select Wi-Fi and Internet interfaces"));
         return;
     }
 
     if (validator(&configValues) == FALSE) {
-        set_error_text("Some inputs are not valid!");
+        set_error_text(_("Some inputs are not valid!"));
         return;
     } else {
         set_error_text("");
     }
 
     if (startShell(build_wh_mkconfig_command(&configValues)) != 0) {
-        show_shell_error(ERROR_CONFIG_MSG);
+        show_shell_error(_("Could not write the configuration file"));
         return;
     }
 
     clear_log();
-    gtk_label_set_label(label_status, "Starting hotspot...");
+    set_status_text(_("Starting hotspot…"));
     g_thread_new("shell_create_hp", run_create_hp_shell, (void *) build_wh_from_config());
 }
 
@@ -219,7 +208,7 @@ static void on_stop_hp_clicked(GtkWidget *widget, gpointer data) {
 
     if (running_info[0] != NULL) {
         char *pid_copy = g_strdup(running_info[0]);
-        gtk_label_set_label(label_status, "Stopping ...");
+        set_status_text(_("Stopping…"));
         start_pb_pulse();
         lock_all_views(TRUE);
         g_thread_new("shell2", stopHp, pid_copy);
@@ -241,13 +230,21 @@ static void loadStyles(void) {
     gtk_style_context_add_provider_for_display(
         gdk_display_get_default(),
         GTK_STYLE_PROVIDER(provider),
-        GTK_STYLE_PROVIDER_PRIORITY_USER
+        GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
     );
+}
+
+static void set_status_text(const char *text) {
+    if (window_title != NULL) {
+        adw_window_title_set_subtitle(window_title, text ? text : "");
+    }
 }
 
 static void set_error_text(const char *text) {
     if (label_input_error != NULL) {
-        gtk_label_set_label(label_input_error, text);
+        gboolean has_error = (text != NULL && text[0] != '\0');
+        gtk_label_set_label(label_input_error, has_error ? text : "");
+        gtk_widget_set_visible(GTK_WIDGET(label_input_error), has_error);
     }
 }
 
@@ -296,7 +293,7 @@ void clear_log(void) {
 static gboolean expand_log_idle(gpointer data) {
     (void) data;
     if (expander_log != NULL)
-        gtk_expander_set_expanded(expander_log, TRUE);
+        adw_expander_row_set_expanded(expander_log, TRUE);
     return G_SOURCE_REMOVE;
 }
 
@@ -317,15 +314,15 @@ static void show_shell_error(const char *fallback) {
 static void entry_mac_warn(GtkEditable *editable, gpointer data) {
     (void) data;
     const char *mac = gtk_editable_get_text(editable);
-    if (gtk_check_button_get_active(cb_mac) == TRUE) {
+    if (adw_switch_row_get_active(cb_mac) == TRUE) {
         if (mac == NULL || isValidMacAddress(mac) != 1) {
-            set_error_text(ERROR_MAC_MSG);
-            gtk_widget_add_css_class(GTK_WIDGET(entry_mac), "entry-error");
+            set_error_text(_("Invalid MAC address"));
+            gtk_widget_add_css_class(GTK_WIDGET(entry_mac), "error");
             return;
         }
     }
 
-    gtk_widget_remove_css_class(GTK_WIDGET(entry_mac), "entry-error");
+    gtk_widget_remove_css_class(GTK_WIDGET(entry_mac), "error");
     set_error_text("");
 }
 
@@ -334,12 +331,12 @@ static void entry_ssid_warn(GtkEditable *editable, gpointer data) {
     const char *ssid = gtk_editable_get_text(editable);
 
     if (ssid == NULL || strlen(ssid) < 1) {
-        gtk_widget_add_css_class(GTK_WIDGET(entry_ssd), "entry-error");
-        set_error_text(ERROR_SSID_MSG);
+        gtk_widget_add_css_class(GTK_WIDGET(entry_ssd), "error");
+        set_error_text(_("SSID must not be empty"));
         return;
     }
 
-    gtk_widget_remove_css_class(GTK_WIDGET(entry_ssd), "entry-error");
+    gtk_widget_remove_css_class(GTK_WIDGET(entry_ssd), "error");
     set_error_text("");
 }
 
@@ -350,13 +347,13 @@ static void entry_pass_warn(GtkEditable *editable, gpointer data) {
     if (pass != NULL) {
         size_t len = strlen(pass);
         if (len < 8 && len > 0) {
-            gtk_widget_add_css_class(GTK_WIDGET(entry_pass), "entry-error");
-            set_error_text(ERROR_PASS_MSG);
+            gtk_widget_add_css_class(GTK_WIDGET(entry_pass), "error");
+            set_error_text(_("Password must contain at least 8 characters"));
             return;
         }
     }
 
-    gtk_widget_remove_css_class(GTK_WIDGET(entry_pass), "entry-error");
+    gtk_widget_remove_css_class(GTK_WIDGET(entry_pass), "error");
     set_error_text("");
 }
 
@@ -364,10 +361,10 @@ static void entry_channel_warn(GtkEditable *editable, gpointer data) {
     (void) data;
     const char *channel = gtk_editable_get_text(editable);
 
-    if (gtk_check_button_get_active(cb_channel) == TRUE) {
+    if (adw_switch_row_get_active(cb_channel) == TRUE) {
         if (channel == NULL) {
-            gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "entry-error");
-            set_error_text(ERROR_CHANNEL_MSG);
+            gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "error");
+            set_error_text(_("Invalid channel number"));
             return;
         }
 
@@ -378,34 +375,34 @@ static void entry_channel_warn(GtkEditable *editable, gpointer data) {
 
         if (end == c || '\0' != *end) {
             free(c);
-            gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "entry-error");
-            set_error_text(ERROR_CHANNEL_MSG);
+            gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "error");
+            set_error_text(_("Invalid channel number"));
             return;
         }
         free(c);
 
         if (configValues.freq == NULL) {
             if (!(li <= 196 && li > 0)) {
-                gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "entry-error");
-                set_error_text(ERROR_CHANNEL_MSG);
+                gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "error");
+                set_error_text(_("Invalid channel number"));
                 return;
             }
         } else if (strcmp(configValues.freq, "2.4") == 0) {
             if (!(li <= 11 && li > 0)) {
-                gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "entry-error");
-                set_error_text(ERROR_CHANNEL_MSG_2);
+                gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "error");
+                set_error_text(_("Channel must be 1–11"));
                 return;
             }
         } else if (strcmp(configValues.freq, "5") == 0) {
             if (!(li <= 196 && li > 0)) {
-                gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "entry-error");
-                set_error_text(ERROR_CHANNEL_MSG_5);
+                gtk_widget_add_css_class(GTK_WIDGET(entry_channel), "error");
+                set_error_text(_("Channel must be 1–196"));
                 return;
             }
         }
     }
 
-    gtk_widget_remove_css_class(GTK_WIDGET(entry_channel), "entry-error");
+    gtk_widget_remove_css_class(GTK_WIDGET(entry_channel), "error");
     set_error_text("");
 }
 
@@ -413,10 +410,10 @@ static void tv_mac_filter_warn(GtkTextBuffer *buffer, gpointer data) {
     (void) buffer;
     (void) data;
 
-    if (gtk_check_button_get_active(cb_mac_filter) == TRUE) {
+    if (adw_switch_row_get_active(cb_mac_filter) == TRUE) {
         if (isValidAcceptedMacs(get_accepted_macs()) == -1) {
             gtk_widget_add_css_class(GTK_WIDGET(tv_mac_filter), "tv-mac-error");
-            set_error_text(ERROR_MAC_MSG);
+            set_error_text(_("Invalid MAC address"));
             return;
         }
     }
@@ -429,25 +426,27 @@ static void entry_gateway_warn(GtkEditable *editable, gpointer data) {
     (void) data;
     const char *gateway = gtk_editable_get_text(editable);
 
-    if (gtk_check_button_get_active(cb_gateway) == TRUE) {
+    if (adw_switch_row_get_active(cb_gateway) == TRUE) {
         if (isValidIPaddress(gateway) == -1) {
-            gtk_widget_add_css_class(GTK_WIDGET(entry_gateway), "entry-error");
-            set_error_text(ERROR_GATEWAY_MSG);
+            gtk_widget_add_css_class(GTK_WIDGET(entry_gateway), "error");
+            set_error_text(_("Invalid gateway IP address"));
             return;
         }
     }
 
-    gtk_widget_remove_css_class(GTK_WIDGET(entry_gateway), "entry-error");
+    gtk_widget_remove_css_class(GTK_WIDGET(entry_gateway), "error");
     set_error_text("");
 }
 
-static void update_freq_toggle(GtkCheckButton *button, gpointer data) {
-    (void) button;
+static void update_freq_selection(GObject *obj, GParamSpec *pspec, gpointer data) {
+    (void) obj;
+    (void) pspec;
     (void) data;
 
-    if (gtk_check_button_get_active(rb_freq_2))
+    guint idx = adw_combo_row_get_selected(combo_freq);
+    if (idx == 1)
         configValues.freq = "2.4";
-    else if (gtk_check_button_get_active(rb_freq_5))
+    else if (idx == 2)
         configValues.freq = "5";
     else
         configValues.freq = NULL;
@@ -461,11 +460,24 @@ static void on_window_destroy(GtkWidget *widget, gpointer data) {
         pb_pulse_id = 0;
     }
     window = NULL;
+    window_title = NULL;
     textview_log = NULL;
     expander_log = NULL;
     label_input_error = NULL;
-    label_status = NULL;
     progress_bar = NULL;
+}
+
+static void init_freq_combo(void) {
+    const char *bands[] = {
+        _("Auto"),
+        _("2.4 GHz"),
+        _("5 GHz"),
+        NULL
+    };
+    GtkStringList *freq_model = gtk_string_list_new(bands);
+    adw_combo_row_set_model(combo_freq, G_LIST_MODEL(freq_model));
+    g_object_unref(freq_model);
+    adw_combo_row_set_selected(combo_freq, 0);
 }
 
 static void on_activate(GtkApplication *app, gpointer user_data) {
@@ -480,6 +492,7 @@ static void on_activate(GtkApplication *app, gpointer user_data) {
     gtk_window_set_default_icon_name("wihotspot");
 
     builder = gtk_builder_new();
+    gtk_builder_set_translation_domain(builder, GETTEXT_PACKAGE);
     if (!gtk_builder_add_from_resource(builder, "/org/gtk/wihotspot/wifih.ui", &error)) {
         g_critical("Failed to load UI resource: %s", error ? error->message : "unknown error");
         g_clear_error(&error);
@@ -491,6 +504,8 @@ static void on_activate(GtkApplication *app, gpointer user_data) {
     gtk_window_set_application(window, app);
     g_signal_connect(window, "destroy", G_CALLBACK(on_window_destroy), NULL);
 
+    window_title = ADW_WINDOW_TITLE(gtk_builder_get_object(builder, "window_title"));
+
     button_create_hp = GTK_BUTTON(gtk_builder_get_object(builder, "button_create_hp"));
     button_stop_hp = GTK_BUTTON(gtk_builder_get_object(builder, "button_stop_hp"));
     button_about = GTK_BUTTON(gtk_builder_get_object(builder, "button_about"));
@@ -499,58 +514,55 @@ static void on_activate(GtkApplication *app, gpointer user_data) {
 
     grid_devices = GTK_GRID(gtk_builder_get_object(builder, "grid_devices"));
 
-    entry_ssd = GTK_ENTRY(gtk_builder_get_object(builder, "entry_ssid"));
-    entry_pass = GTK_ENTRY(gtk_builder_get_object(builder, "entry_pass"));
+    entry_ssd = ADW_ENTRY_ROW(gtk_builder_get_object(builder, "entry_ssid"));
+    entry_pass = ADW_PASSWORD_ENTRY_ROW(gtk_builder_get_object(builder, "entry_pass"));
 
-    entry_mac = GTK_ENTRY(gtk_builder_get_object(builder, "entry_mac"));
-    entry_channel = GTK_ENTRY(gtk_builder_get_object(builder, "entry_channel"));
-    entry_gateway = GTK_ENTRY(gtk_builder_get_object(builder, "entry_gateway"));
+    entry_mac = ADW_ENTRY_ROW(gtk_builder_get_object(builder, "entry_mac"));
+    entry_channel = ADW_ENTRY_ROW(gtk_builder_get_object(builder, "entry_channel"));
+    entry_gateway = ADW_ENTRY_ROW(gtk_builder_get_object(builder, "entry_gateway"));
 
     tv_mac_filter = GTK_TEXT_VIEW(gtk_builder_get_object(builder, "tv_mac_filter"));
     buffer_mac_filter = gtk_text_view_get_buffer(tv_mac_filter);
 
-    combo_wifi = GTK_DROP_DOWN(gtk_builder_get_object(builder, "combo_wifi"));
-    combo_internet = GTK_DROP_DOWN(gtk_builder_get_object(builder, "combo_internet"));
+    combo_wifi = ADW_COMBO_ROW(gtk_builder_get_object(builder, "combo_wifi"));
+    combo_internet = ADW_COMBO_ROW(gtk_builder_get_object(builder, "combo_internet"));
+    combo_freq = ADW_COMBO_ROW(gtk_builder_get_object(builder, "combo_freq"));
 
-    cb_hidden = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_hidden"));
-    cb_no_haveged = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_no_haveged"));
-    cb_psk = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_psk"));
-    cb_mac = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_mac"));
-    cb_random_mac = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_random_mac"));
-    cb_novirt = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_novirt"));
-    cb_channel = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_channel"));
-    cb_gateway = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_gateway"));
-    cb_open = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_open"));
-    cb_mac_filter = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_mac_filter"));
-    cb_ieee80211n = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_ieee80211n"));
-    cb_ieee80211ac = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_ieee80211ac"));
-    cb_ieee80211ax = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "cb_ieee80211ax"));
+    cb_hidden = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_hidden"));
+    cb_no_haveged = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_no_haveged"));
+    cb_psk = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_psk"));
+    cb_mac = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_mac"));
+    cb_random_mac = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_random_mac"));
+    cb_novirt = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_novirt"));
+    cb_channel = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_channel"));
+    cb_gateway = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_gateway"));
+    cb_open = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_open"));
+    cb_mac_filter = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_mac_filter"));
+    cb_ieee80211n = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_ieee80211n"));
+    cb_ieee80211ac = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_ieee80211ac"));
+    cb_ieee80211ax = ADW_SWITCH_ROW(gtk_builder_get_object(builder, "cb_ieee80211ax"));
 
-    rb_freq_auto = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "rb_freq_auto"));
-    rb_freq_2 = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "rb_freq_2"));
-    rb_freq_5 = GTK_CHECK_BUTTON(gtk_builder_get_object(builder, "rb_freq_5"));
-
-    label_status = GTK_LABEL(gtk_builder_get_object(builder, "label_status"));
     textview_log = GTK_TEXT_VIEW(gtk_builder_get_object(builder, "textview_log"));
-    expander_log = GTK_EXPANDER(gtk_builder_get_object(builder, "expander_log"));
+    expander_log = ADW_EXPANDER_ROW(gtk_builder_get_object(builder, "expander_log"));
     label_input_error = GTK_LABEL(gtk_builder_get_object(builder, "label_input_error"));
 
     progress_bar = GTK_PROGRESS_BAR(gtk_builder_get_object(builder, "progress_bar"));
 
     loadStyles();
-    gtk_widget_add_css_class(GTK_WIDGET(label_input_error), "label-error");
+    init_freq_combo();
 
     g_signal_connect(button_create_hp, "clicked", G_CALLBACK(on_create_hp_clicked), NULL);
     g_signal_connect(button_stop_hp, "clicked", G_CALLBACK(on_stop_hp_clicked), NULL);
     g_signal_connect(button_about, "clicked", G_CALLBACK(on_about_open_click), window);
     g_signal_connect(button_qr, "clicked", G_CALLBACK(on_qr_open_click), window);
     g_signal_connect(button_refresh, "clicked", G_CALLBACK(on_refresh_clicked), NULL);
-    g_signal_connect(cb_open, "toggled", G_CALLBACK(on_cb_open_toggle), NULL);
-    g_signal_connect(cb_mac, "toggled", G_CALLBACK(on_cb_mac_toggle), NULL);
-    g_signal_connect(cb_random_mac, "toggled", G_CALLBACK(on_cb_random_mac_toggle), NULL);
-    g_signal_connect(cb_channel, "toggled", G_CALLBACK(on_cb_channel_toggle), NULL);
-    g_signal_connect(cb_mac_filter, "toggled", G_CALLBACK(on_cb_mac_filter_toggle), NULL);
-    g_signal_connect(cb_gateway, "toggled", G_CALLBACK(on_cb_gateway_toggle), NULL);
+
+    g_signal_connect(cb_open, "notify::active", G_CALLBACK(on_cb_open_toggle), NULL);
+    g_signal_connect(cb_mac, "notify::active", G_CALLBACK(on_cb_mac_toggle), NULL);
+    g_signal_connect(cb_random_mac, "notify::active", G_CALLBACK(on_cb_random_mac_toggle), NULL);
+    g_signal_connect(cb_channel, "notify::active", G_CALLBACK(on_cb_channel_toggle), NULL);
+    g_signal_connect(cb_mac_filter, "notify::active", G_CALLBACK(on_cb_mac_filter_toggle), NULL);
+    g_signal_connect(cb_gateway, "notify::active", G_CALLBACK(on_cb_gateway_toggle), NULL);
 
     g_signal_connect(entry_mac, "changed", G_CALLBACK(entry_mac_warn), NULL);
     g_signal_connect(entry_ssd, "changed", G_CALLBACK(entry_ssid_warn), NULL);
@@ -560,10 +572,7 @@ static void on_activate(GtkApplication *app, gpointer user_data) {
     g_signal_connect(buffer_mac_filter, "changed", G_CALLBACK(tv_mac_filter_warn), NULL);
 
     g_signal_connect(entry_gateway, "changed", G_CALLBACK(entry_gateway_warn), NULL);
-
-    g_signal_connect(rb_freq_2, "toggled", G_CALLBACK(update_freq_toggle), NULL);
-    g_signal_connect(rb_freq_5, "toggled", G_CALLBACK(update_freq_toggle), NULL);
-    g_signal_connect(rb_freq_auto, "toggled", G_CALLBACK(update_freq_toggle), NULL);
+    g_signal_connect(combo_freq, "notify::selected", G_CALLBACK(update_freq_selection), NULL);
 
     start_pb_pulse();
     g_thread_new("init_running", init_running_info, NULL);
@@ -578,13 +587,13 @@ static void on_activate(GtkApplication *app, gpointer user_data) {
 }
 
 int initUi(int argc, char *argv[]) {
-    GtkApplication *app;
+    AdwApplication *app;
     int status;
 
 #if GLIB_CHECK_VERSION(2, 74, 0)
-    app = gtk_application_new("org.gtk.wihotspot", G_APPLICATION_DEFAULT_FLAGS);
+    app = adw_application_new("org.gtk.wihotspot", G_APPLICATION_DEFAULT_FLAGS);
 #else
-    app = gtk_application_new("org.gtk.wihotspot", G_APPLICATION_FLAGS_NONE);
+    app = adw_application_new("org.gtk.wihotspot", G_APPLICATION_FLAGS_NONE);
 #endif
 
     g_signal_connect(app, "activate", G_CALLBACK(on_activate), NULL);
@@ -610,13 +619,12 @@ void init_ui_from_config(void) {
             gtk_editable_set_text(GTK_EDITABLE(entry_pass), values->pass);
 
         if (values->pass == NULL || strcmp(values->pass, "") == 0)
-            // This line will trigger on_cb_open_toggle callback and disable entry_pass
-            gtk_check_button_set_active(cb_open, TRUE);
+            adw_switch_row_set_active(cb_open, TRUE);
 
         if (values->iface_wifi != NULL) {
             int idw = find_str(values->iface_wifi, wifi_iface_list, wifi_iface_list_length);
             if (idw != -1) {
-                gtk_drop_down_set_selected(combo_wifi, (guint) idw);
+                adw_combo_row_set_selected(combo_wifi, (guint) idw);
                 wifi_selected_from_config = TRUE;
             }
         }
@@ -624,73 +632,72 @@ void init_ui_from_config(void) {
         if (values->iface_inet != NULL) {
             int idw = find_str(values->iface_inet, iface_list, iface_list_length);
             if (idw != -1) {
-                gtk_drop_down_set_selected(combo_internet, (guint) idw);
+                adw_combo_row_set_selected(combo_internet, (guint) idw);
                 inet_selected_from_config = TRUE;
             }
         }
 
         if (values->hidden != NULL && strcmp(values->hidden, "1") == 0) {
-            gtk_check_button_set_active(cb_hidden, TRUE);
+            adw_switch_row_set_active(cb_hidden, TRUE);
         }
 
         if (values->no_haveged != NULL && strcmp(values->no_haveged, "1") == 0) {
-            gtk_check_button_set_active(cb_no_haveged, TRUE);
+            adw_switch_row_set_active(cb_no_haveged, TRUE);
         }
 
         if (values->use_psk != NULL && strcmp(values->use_psk, "1") == 0) {
-            gtk_check_button_set_active(cb_psk, TRUE);
+            adw_switch_row_set_active(cb_psk, TRUE);
         }
 
         if (values->ieee80211n != NULL && strcmp(values->ieee80211n, "1") == 0) {
-            gtk_check_button_set_active(cb_ieee80211n, TRUE);
+            adw_switch_row_set_active(cb_ieee80211n, TRUE);
         }
 
         if (values->ieee80211ac != NULL && strcmp(values->ieee80211ac, "1") == 0) {
-            gtk_check_button_set_active(cb_ieee80211ac, TRUE);
+            adw_switch_row_set_active(cb_ieee80211ac, TRUE);
         }
 
         if (values->ieee80211ax != NULL && strcmp(values->ieee80211ax, "1") == 0) {
-            gtk_check_button_set_active(cb_ieee80211ax, TRUE);
+            adw_switch_row_set_active(cb_ieee80211ax, TRUE);
         }
 
         if (values->channel != NULL && strcmp(values->channel, "") != 0 && strcmp(values->channel, "default") != 0) {
-            gtk_check_button_set_active(cb_channel, TRUE);
+            adw_switch_row_set_active(cb_channel, TRUE);
             gtk_editable_set_text(GTK_EDITABLE(entry_channel), values->channel);
         } else {
             gtk_widget_set_sensitive(GTK_WIDGET(entry_channel), FALSE);
         }
 
-        if (values->freq != NULL && (strcmp(values->freq, "2.4") == 0 || strcmp(values->freq, "5") == 0)) {
-            if (strcmp(values->freq, "2.4") == 0) {
-                gtk_check_button_set_active(rb_freq_2, TRUE);
-            } else {
-                gtk_check_button_set_active(rb_freq_5, TRUE);
-            }
+        if (values->freq != NULL && strcmp(values->freq, "2.4") == 0) {
+            adw_combo_row_set_selected(combo_freq, 1);
+        } else if (values->freq != NULL && strcmp(values->freq, "5") == 0) {
+            adw_combo_row_set_selected(combo_freq, 2);
+        } else {
+            adw_combo_row_set_selected(combo_freq, 0);
         }
 
         if (values->mac != NULL && strcmp(values->mac, "") != 0) {
-            gtk_check_button_set_active(cb_mac, TRUE);
+            adw_switch_row_set_active(cb_mac, TRUE);
             gtk_editable_set_text(GTK_EDITABLE(entry_mac), values->mac);
         } else {
             gtk_widget_set_sensitive(GTK_WIDGET(entry_mac), FALSE);
         }
 
         if (values->no_virt != NULL && strcmp(values->no_virt, "1") == 0) {
-            gtk_check_button_set_active(cb_novirt, TRUE);
+            adw_switch_row_set_active(cb_novirt, TRUE);
         }
 
-        // Check if default ip is set as gateway
         if (values->gateway != NULL && strcmp(values->gateway, DEFAULT_GATEWAY_IP) != 0) {
-            gtk_check_button_set_active(cb_gateway, TRUE);
+            adw_switch_row_set_active(cb_gateway, TRUE);
             gtk_editable_set_text(GTK_EDITABLE(entry_gateway), values->gateway);
         } else {
             gtk_widget_set_sensitive(GTK_WIDGET(entry_gateway), FALSE);
-            gtk_check_button_set_active(cb_gateway, FALSE);
+            adw_switch_row_set_active(cb_gateway, FALSE);
             gtk_editable_set_text(GTK_EDITABLE(entry_gateway), values->gateway ? values->gateway : DEFAULT_GATEWAY_IP);
         }
 
         if (values->mac_filter != NULL && strcmp(values->mac_filter, "1") == 0) {
-            gtk_check_button_set_active(cb_mac_filter, TRUE);
+            adw_switch_row_set_active(cb_mac_filter, TRUE);
         } else {
             gtk_widget_set_sensitive(GTK_WIDGET(tv_mac_filter), FALSE);
         }
@@ -710,18 +717,18 @@ void init_interface_list(void) {
     iface_list = (const char **) get_interface_list(&iface_list_length);
     wifi_iface_list = (const char **) get_wifi_interface_list(&wifi_iface_list_length);
 
-    model_internet = gtk_string_list_new(NULL);
+    GtkStringList *model_internet = gtk_string_list_new(NULL);
     for (int i = 0; i < iface_list_length; i++) {
         gtk_string_list_append(model_internet, iface_list[i]);
     }
-    gtk_drop_down_set_model(combo_internet, G_LIST_MODEL(model_internet));
+    adw_combo_row_set_model(combo_internet, G_LIST_MODEL(model_internet));
     g_object_unref(model_internet);
 
-    model_wifi = gtk_string_list_new(NULL);
+    GtkStringList *model_wifi = gtk_string_list_new(NULL);
     for (int i = 0; i < wifi_iface_list_length; i++) {
         gtk_string_list_append(model_wifi, wifi_iface_list[i]);
     }
-    gtk_drop_down_set_model(combo_wifi, G_LIST_MODEL(model_wifi));
+    adw_combo_row_set_model(combo_wifi, G_LIST_MODEL(model_wifi));
     g_object_unref(model_wifi);
 }
 
@@ -730,24 +737,22 @@ void init_interface_list(void) {
    to the interfaces this machine actually has. */
 void select_default_interfaces(void) {
     if (!wifi_selected_from_config && wifi_iface_list_length > 0)
-        gtk_drop_down_set_selected(combo_wifi, 0);
+        adw_combo_row_set_selected(combo_wifi, 0);
 
     if (!inet_selected_from_config && iface_list_length > 0) {
         const char *route_iface = get_default_route_interface();
         int id = -1;
 
-        // the interface holding the default route is the one with Internet
         if (route_iface != NULL)
             id = find_str((char *) route_iface, iface_list, iface_list_length);
 
-        // no default route: anything but loopback is a better guess than lo
         for (int i = 0; id == -1 && i < iface_list_length; i++) {
             if (strcmp(iface_list[i], "lo") != 0)
                 id = i;
         }
 
         if (id != -1)
-            gtk_drop_down_set_selected(combo_internet, (guint) id);
+            adw_combo_row_set_selected(combo_internet, (guint) id);
     }
 }
 
@@ -770,7 +775,7 @@ void lock_all_views(gboolean set_lock) {
         gtk_widget_set_sensitive(GTK_WIDGET(button_stop_hp), TRUE);
         gtk_widget_set_sensitive(GTK_WIDGET(combo_internet), TRUE);
         gtk_widget_set_sensitive(GTK_WIDGET(combo_wifi), TRUE);
-        if (gtk_check_button_get_active(cb_mac_filter))
+        if (adw_switch_row_get_active(cb_mac_filter))
             gtk_widget_set_sensitive(GTK_WIDGET(tv_mac_filter), TRUE);
     }
 }
@@ -802,7 +807,7 @@ void lock_running_views(gboolean set_lock) {
         gtk_widget_set_sensitive(GTK_WIDGET(combo_internet), TRUE);
         gtk_widget_set_sensitive(GTK_WIDGET(combo_wifi), TRUE);
 
-        if (gtk_check_button_get_active(cb_mac_filter))
+        if (adw_switch_row_get_active(cb_mac_filter))
             gtk_widget_set_sensitive(GTK_WIDGET(tv_mac_filter), TRUE);
     }
 }
@@ -848,7 +853,7 @@ static gboolean running_info_begin_idle(gpointer data) {
 
     clear_running_info();
     lock_all_views(TRUE);
-    gtk_label_set_label(label_status, "Getting running info...");
+    set_status_text(_("Getting running info…"));
     return G_SOURCE_REMOVE;
 }
 
@@ -865,13 +870,13 @@ static gboolean running_info_finish_idle(gpointer data) {
 
     if (running_info[0] != NULL) {
         char a[BUFSIZE];
-        snprintf(a, BUFSIZE, "Running as PID: %s", running_info[0]);
-        gtk_label_set_label(label_status, a);
+        snprintf(a, BUFSIZE, _("Running (PID: %s)"), running_info[0]);
+        set_status_text(a);
 
         lock_all_views(FALSE);
         lock_running_views(TRUE);
     } else {
-        gtk_label_set_label(label_status, "Not running");
+        set_status_text(_("Not running"));
         lock_all_views(FALSE);
         lock_running_views(FALSE);
     }
@@ -904,8 +909,6 @@ static void *run_create_hp_shell(void *cmd) {
 
     clear_last_shell_error();
 
-    /* create_ap reports every failure on stderr, so fold it into the pipe -
-       without it a failed start leaves the user with no reason at all */
     if (is_explicit_freq_band(configValues.freq))
         snprintf(cmd_line, CMD_BUFSIZE, "{ %s --freq-band %s ; } 2>&1", (char *) cmd, configValues.freq);
     else
@@ -913,7 +916,7 @@ static void *run_create_hp_shell(void *cmd) {
 
     if ((fp = popen(cmd_line, "r")) == NULL) {
         printf("Error opening pipe!\n");
-        set_error_text_async(ERROR_START_MSG);
+        set_error_text_async(_("Could not start the hotspot. Check the Output Log for details."));
         init_running_info(NULL);
         return NULL;
     }
@@ -922,8 +925,6 @@ static void *run_create_hp_shell(void *cmd) {
 
     start_pb_pulse_async();
 
-    /* keep draining until create_ap exits: returning early would leak the
-       popen() handle and can block the child on a full pipe buffer */
     while (fgets(buf, BUFSIZE, fp) != NULL) {
         buf[strcspn(buf, "\n")] = 0;
         printf("%s\n", buf);
@@ -938,7 +939,7 @@ static void *run_create_hp_shell(void *cmd) {
 
     if (pclose(fp)) {
         printf("Command not found or exited with error status\n");
-        show_shell_error_async(ERROR_START_MSG);
+        show_shell_error_async(_("Could not start the hotspot. Check the Output Log for details."));
         init_running_info(NULL);
         return NULL;
     }
@@ -959,15 +960,15 @@ static gboolean validator(ConfigValues *cv) {
         return FALSE;
     }
 
-    if (gtk_check_button_get_active(cb_mac) == TRUE) {
+    if (adw_switch_row_get_active(cb_mac) == TRUE) {
         if (cv->mac == NULL || isValidMacAddress(cv->mac) != 1) {
-            set_error_text(ERROR_MAC_MSG);
-            gtk_widget_add_css_class(GTK_WIDGET(entry_mac), "entry-error");
+            set_error_text(_("Invalid MAC address"));
+            gtk_widget_add_css_class(GTK_WIDGET(entry_mac), "error");
             return FALSE;
         }
     }
 
-    if (gtk_check_button_get_active(cb_channel) == TRUE) {
+    if (adw_switch_row_get_active(cb_channel) == TRUE) {
         if (cv->channel == NULL)
             return FALSE;
 
@@ -999,12 +1000,12 @@ static gboolean validator(ConfigValues *cv) {
         }
     }
 
-    if (gtk_check_button_get_active(cb_mac_filter) == TRUE) {
+    if (adw_switch_row_get_active(cb_mac_filter) == TRUE) {
         if (isValidAcceptedMacs(get_accepted_macs()) == -1)
             return FALSE;
     }
 
-    if (gtk_check_button_get_active(cb_gateway) == TRUE) {
+    if (adw_switch_row_get_active(cb_gateway) == TRUE) {
         if (isValidIPaddress(cv->gateway) == -1)
             return FALSE;
     }
@@ -1013,43 +1014,43 @@ static gboolean validator(ConfigValues *cv) {
 }
 
 static int init_config_val_input(ConfigValues *cv) {
-    GtkStringObject *wifi_obj = GTK_STRING_OBJECT(gtk_drop_down_get_selected_item(combo_wifi));
-    GtkStringObject *inet_obj = GTK_STRING_OBJECT(gtk_drop_down_get_selected_item(combo_internet));
+    GtkStringObject *wifi_obj = GTK_STRING_OBJECT(adw_combo_row_get_selected_item(combo_wifi));
+    GtkStringObject *inet_obj = GTK_STRING_OBJECT(adw_combo_row_get_selected_item(combo_internet));
 
     if (wifi_obj != NULL && inet_obj != NULL) {
         gchar *wifi = cv->iface_wifi = g_strdup(gtk_string_object_get_string(wifi_obj));
         gchar *internet = cv->iface_inet = g_strdup(gtk_string_object_get_string(inet_obj));
 
-        // Remove trailing new lines
         wifi[strcspn(wifi, "\n")] = 0;
         internet[strcspn(internet, "\n")] = 0;
 
         cv->ssid = (char *) gtk_editable_get_text(GTK_EDITABLE(entry_ssd));
 
-        if (gtk_check_button_get_active(cb_open)) {
+        if (adw_switch_row_get_active(cb_open)) {
             cv->pass = "";
         } else {
             cv->pass = (char *) gtk_editable_get_text(GTK_EDITABLE(entry_pass));
         }
 
-        if (gtk_check_button_get_active(rb_freq_2))
+        guint freq_idx = adw_combo_row_get_selected(combo_freq);
+        if (freq_idx == 1)
             cv->freq = "2.4";
-        else if (gtk_check_button_get_active(rb_freq_5))
+        else if (freq_idx == 2)
             cv->freq = "5";
         else
             cv->freq = NULL;
 
-        if (gtk_check_button_get_active(cb_channel))
+        if (adw_switch_row_get_active(cb_channel))
             cv->channel = (char *) gtk_editable_get_text(GTK_EDITABLE(entry_channel));
         else
             cv->channel = NULL;
 
-        if (gtk_check_button_get_active(cb_gateway))
+        if (adw_switch_row_get_active(cb_gateway))
             cv->gateway = (char *) gtk_editable_get_text(GTK_EDITABLE(entry_gateway));
         else
             cv->gateway = NULL;
 
-        if (gtk_check_button_get_active(cb_random_mac)) {
+        if (adw_switch_row_get_active(cb_random_mac)) {
             char *new_mac = rand_mac();
             if (new_mac != NULL) {
                 gtk_editable_set_text(GTK_EDITABLE(entry_mac), new_mac);
@@ -1058,47 +1059,47 @@ static int init_config_val_input(ConfigValues *cv) {
             }
         }
 
-        if (gtk_check_button_get_active(cb_mac))
+        if (adw_switch_row_get_active(cb_mac))
             cv->mac = (char *) gtk_editable_get_text(GTK_EDITABLE(entry_mac));
         else
             cv->mac = NULL;
 
-        if (gtk_check_button_get_active(cb_hidden))
+        if (adw_switch_row_get_active(cb_hidden))
             cv->hidden = "1";
         else
             cv->hidden = NULL;
 
-        if (gtk_check_button_get_active(cb_no_haveged))
+        if (adw_switch_row_get_active(cb_no_haveged))
             cv->no_haveged = "1";
         else
             cv->no_haveged = NULL;
 
-        if (gtk_check_button_get_active(cb_novirt))
+        if (adw_switch_row_get_active(cb_novirt))
             cv->no_virt = "1";
         else
             cv->no_virt = NULL;
 
-        if (gtk_check_button_get_active(cb_psk))
+        if (adw_switch_row_get_active(cb_psk))
             cv->use_psk = "1";
         else
             cv->use_psk = NULL;
 
-        if (gtk_check_button_get_active(cb_ieee80211n))
+        if (adw_switch_row_get_active(cb_ieee80211n))
             cv->ieee80211n = "1";
         else
             cv->ieee80211n = NULL;
 
-        if (gtk_check_button_get_active(cb_ieee80211ac))
+        if (adw_switch_row_get_active(cb_ieee80211ac))
             cv->ieee80211ac = "1";
         else
             cv->ieee80211ac = NULL;
 
-        if (gtk_check_button_get_active(cb_ieee80211ax))
+        if (adw_switch_row_get_active(cb_ieee80211ax))
             cv->ieee80211ax = "1";
         else
             cv->ieee80211ax = NULL;
 
-        if (gtk_check_button_get_active(cb_mac_filter)) {
+        if (adw_switch_row_get_active(cb_mac_filter)) {
             cv->mac_filter = "1";
             cv->accepted_macs = get_accepted_macs();
         } else {
@@ -1116,7 +1117,6 @@ gchar *get_accepted_macs(void) {
     GtkTextIter start;
     GtkTextIter end;
 
-    /* Obtain iters for the start and end of points of the buffer */
     gtk_text_buffer_get_start_iter(buffer_mac_filter, &start);
     gtk_text_buffer_get_end_iter(buffer_mac_filter, &end);
     g_free(accepted_macs);
@@ -1125,9 +1125,6 @@ gchar *get_accepted_macs(void) {
     return accepted_macs;
 }
 
-/**
- * Clear device list
- */
 static void clear_connecetd_devices_list(void) {
     GtkWidget *child;
     while ((child = gtk_widget_get_first_child(GTK_WIDGET(grid_devices))) != NULL) {
@@ -1135,17 +1132,14 @@ static void clear_connecetd_devices_list(void) {
     }
 }
 
-/**
- * Set connected device list
- */
 static void set_connected_devices_label(void) {
     Position tmp;
-    device_list = get_connected_devices(running_info[0]); // running_info[0] PID
+    device_list = get_connected_devices(running_info[0]);
 
     clear_connecetd_devices_list();
 
     while (device_list != NULL && device_list->Next != NULL) {
-        tmp = device_list; // Save the last one
+        tmp = device_list;
         device_list = device_list->Next;
         char number[16];
         snprintf(number, sizeof(number), "%u", device_list->Number);
@@ -1158,15 +1152,12 @@ static void set_connected_devices_label(void) {
         gtk_grid_attach(grid_devices, label_cd_hostname, 1, (gint) device_list->Number, 1, 1);
         gtk_grid_attach(grid_devices, label_cd_ip, 2, (gint) device_list->Number, 1, 1);
         gtk_grid_attach(grid_devices, label_cd_mac, 3, (gint) device_list->Number, 1, 1);
-        free(tmp); // Free the last pointer
+        free(tmp);
     }
     free(device_list);
     device_list = NULL;
 }
 
-/**
- * When connected devices refresh button clicked
- */
 static void on_refresh_clicked(GtkWidget *widget, gpointer data) {
     (void) widget;
     (void) data;
@@ -1177,60 +1168,45 @@ static void on_refresh_clicked(GtkWidget *widget, gpointer data) {
     }
 }
 
-/**
- * When open password is toggled, disable password entry
- */
-static void on_cb_open_toggle(GtkCheckButton *widget, gpointer data) {
+static void on_cb_open_toggle(GObject *obj, GParamSpec *pspec, gpointer data) {
+    (void) pspec;
     (void) data;
-    gtk_widget_set_sensitive(GTK_WIDGET(entry_pass), !gtk_check_button_get_active(widget));
+    gtk_widget_set_sensitive(GTK_WIDGET(entry_pass), !adw_switch_row_get_active(ADW_SWITCH_ROW(obj)));
 }
 
-/**
- * When random mac is toggled, disable set mac label and its entry.
- */
-static void on_cb_random_mac_toggle(GtkCheckButton *widget, gpointer data) {
+static void on_cb_random_mac_toggle(GObject *obj, GParamSpec *pspec, gpointer data) {
+    (void) pspec;
     (void) data;
-    if (gtk_check_button_get_active(widget)) {
+    if (adw_switch_row_get_active(ADW_SWITCH_ROW(obj))) {
         gtk_widget_set_sensitive(GTK_WIDGET(cb_mac), FALSE);
-        gtk_check_button_set_active(cb_mac, TRUE);
+        adw_switch_row_set_active(cb_mac, TRUE);
         gtk_widget_set_sensitive(GTK_WIDGET(entry_mac), FALSE);
     } else {
         gtk_widget_set_sensitive(GTK_WIDGET(cb_mac), TRUE);
-        gtk_widget_set_sensitive(
-            GTK_WIDGET(entry_mac),
-            gtk_check_button_get_active(cb_mac)
-        );
+        gtk_widget_set_sensitive(GTK_WIDGET(entry_mac), adw_switch_row_get_active(cb_mac));
     }
 }
 
-/**
- * When set mac is not toggled, disable mac entry
- */
-static void on_cb_mac_toggle(GtkCheckButton *widget, gpointer data) {
+static void on_cb_mac_toggle(GObject *obj, GParamSpec *pspec, gpointer data) {
+    (void) pspec;
     (void) data;
-    gtk_widget_set_sensitive(GTK_WIDGET(entry_mac), gtk_check_button_get_active(widget));
+    gtk_widget_set_sensitive(GTK_WIDGET(entry_mac), adw_switch_row_get_active(ADW_SWITCH_ROW(obj)));
 }
 
-/**
- * When channel is not toggled, disable channel entry
- */
-static void on_cb_channel_toggle(GtkCheckButton *widget, gpointer data) {
+static void on_cb_channel_toggle(GObject *obj, GParamSpec *pspec, gpointer data) {
+    (void) pspec;
     (void) data;
-    gtk_widget_set_sensitive(GTK_WIDGET(entry_channel), gtk_check_button_get_active(widget));
+    gtk_widget_set_sensitive(GTK_WIDGET(entry_channel), adw_switch_row_get_active(ADW_SWITCH_ROW(obj)));
 }
 
-/**
- * When mac_filter button is not toggled, disable mac_filter text view
- */
-static void on_cb_mac_filter_toggle(GtkCheckButton *widget, gpointer data) {
+static void on_cb_mac_filter_toggle(GObject *obj, GParamSpec *pspec, gpointer data) {
+    (void) pspec;
     (void) data;
-    gtk_widget_set_sensitive(GTK_WIDGET(tv_mac_filter), gtk_check_button_get_active(widget));
+    gtk_widget_set_sensitive(GTK_WIDGET(tv_mac_filter), adw_switch_row_get_active(ADW_SWITCH_ROW(obj)));
 }
 
-/**
- * When gateway button is not toggled, disable gateway entry
- */
-static void on_cb_gateway_toggle(GtkCheckButton *widget, gpointer data) {
+static void on_cb_gateway_toggle(GObject *obj, GParamSpec *pspec, gpointer data) {
+    (void) pspec;
     (void) data;
-    gtk_widget_set_sensitive(GTK_WIDGET(entry_gateway), gtk_check_button_get_active(widget));
+    gtk_widget_set_sensitive(GTK_WIDGET(entry_gateway), adw_switch_row_get_active(ADW_SWITCH_ROW(obj)));
 }

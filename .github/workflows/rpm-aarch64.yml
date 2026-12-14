@@ -36,6 +36,8 @@ jobs:
             make \
             pkgconf-pkg-config \
             gtk4-devel \
+            libadwaita-devel \
+            gettext \
             qrencode-devel \
             libpng-devel \
             glib2-devel \

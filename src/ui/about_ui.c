@@ -31,10 +31,15 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <gtk/gtk.h>
 #include "about_ui.h"
 
+#ifndef GETTEXT_PACKAGE
+#define GETTEXT_PACKAGE "wihotspot"
+#endif
+
 void show_info(GtkWidget *widget, gpointer parent_window) {
     (void) widget;
     GError *error = NULL;
     GtkBuilder *builder = gtk_builder_new();
+    gtk_builder_set_translation_domain(builder, GETTEXT_PACKAGE);
 
     if (!gtk_builder_add_from_resource(builder, "/org/gtk/wihotspot/about.glade", &error)) {
         g_warning("Failed to load about.glade: %s", error ? error->message : "unknown error");
