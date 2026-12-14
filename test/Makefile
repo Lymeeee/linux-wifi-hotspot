@@ -1,5 +1,5 @@
 CC=gcc
-PKGCONFIG = $(shell which pkg-config)
+PKGCONFIG ?= pkg-config
 
 override CFLAGS += `pkg-config --cflags gtk4` -I./../src/ui
 
