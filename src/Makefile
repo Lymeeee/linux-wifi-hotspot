@@ -1,8 +1,8 @@
 CC=gcc
 PKGCONFIG = $(shell which pkg-config)
 
-CFLAGS += `pkg-config --cflags gtk+-3.0`
-LDFLAGS += `pkg-config --libs gtk+-3.0 --libs x11` -lstdc++ -lpng -lqrencode
+override CFLAGS += `pkg-config --cflags gtk4`
+override LDFLAGS += `pkg-config --libs gtk4` -lstdc++ -lpng -lqrencode
 
 APP_NAME="wihotspot"
 APP_GUI_BINARY="wihotspot-gui"
@@ -27,7 +27,7 @@ THIS_FILE := $(lastword $(MAKEFILE_LIST))
 
 all: resources.c
 
-resources.c: ui/glade/wifih.gresource.xml ui/glade/wifih.ui
+resources.c: ui/glade/wifih.gresource.xml ui/glade/wifih.ui ui/glade/about.glade ui/glade/qr.glade ui/glade/style.css
 	$(GLIB_COMPILE_RESOURCES) ui/glade/wifih.gresource.xml --target=ui/$@ --sourcedir=ui/glade --generate-source
 	@$(MAKE) -f $(THIS_FILE) wihotspot-gui
 	

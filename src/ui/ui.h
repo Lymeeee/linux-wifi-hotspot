@@ -42,35 +42,17 @@ typedef struct {
 
 int initUi(int argc, char *argv[]);
 
-void init_ui_from_config();
+void init_ui_from_config(void);
 
-static void* run_create_hp_shell(void *cmd);
+void init_interface_list(void);
 
-void init_interface_list();
+void select_default_interfaces(void);
 
-void select_default_interfaces();
-
-void* init_running_info(void *);
-
-static gboolean update_progress_in_timeout (gpointer pbar);
+void *init_running_info(void *);
 
 void lock_all_views(gboolean set_lock);
 
 void lock_running_views(gboolean set_lock);
-
-static guint start_pb_pulse();
-
-static void on_create_hp_clicked(GtkWidget *widget,gpointer data);
-
-static void *stopHp(void *);
-
-static int init_config_val_input(ConfigValues* cv);
-
-static gboolean validator(ConfigValues *cv);
-
-static void set_error_text(const char * text);
-
-static void show_shell_error(const char *fallback);
 
 /* Appends a line to the log view. Marshals onto the main loop internally, so
    it is safe to call from the worker thread that reads create_ap's output. */
@@ -79,26 +61,6 @@ void append_log_line(const char *line);
 /* Main loop only. */
 void clear_log(void);
 
-static void expand_log(void);
-
-gchar* get_accepted_macs();
-
-static void set_connected_devices_label(); // new
-
-static void on_refresh_clicked(GtkWidget *widget, gpointer data);
-
-static void on_cb_open_toggle(GtkWidget *widget, gpointer data);
-
-static void on_cb_mac_toggle(GtkWidget *widget, gpointer data);
-
-static void on_cb_random_mac_toggle(GtkWidget *widget, gpointer data);
-
-static void on_cb_channel_toggle(GtkWidget *widget, gpointer data);
-
-static void on_cb_mac_filter_toggle(GtkWidget *widget, gpointer data);
-
-static void on_cb_gateway_toggle(GtkWidget *widget, gpointer data);
-
-static void clear_connecetd_devices_list();
+gchar *get_accepted_macs(void);
 
 #endif //WIHOTSPOT_UI_H

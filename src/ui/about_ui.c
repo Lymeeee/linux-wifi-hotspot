@@ -28,28 +28,29 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
  */
 
-
-
 #include <gtk/gtk.h>
 #include "about_ui.h"
 
-static GtkBuilder *builder;
-static GError *error = NULL;
+void show_info(GtkWidget *widget, gpointer parent_window) {
+    (void) widget;
+    GError *error = NULL;
+    GtkBuilder *builder = gtk_builder_new();
 
-void show_info(GtkWidget *widget, gpointer root) {
+    if (!gtk_builder_add_from_resource(builder, "/org/gtk/wihotspot/about.glade", &error)) {
+        g_warning("Failed to load about.glade: %s", error ? error->message : "unknown error");
+        g_clear_error(&error);
+        g_object_unref(builder);
+        return;
+    }
 
-    builder = gtk_builder_new();
-    //Load ui description from built resource - need to generate compiled source with glib-compile-resource
-    gtk_builder_add_from_resource(builder,"/org/gtk/wihotspot/about.glade",&error);
+    GtkWindow *dialog = GTK_WINDOW(gtk_builder_get_object(builder, "about_dialog"));
+    if (dialog != NULL) {
+        if (parent_window != NULL && GTK_IS_WINDOW(parent_window)) {
+            gtk_window_set_transient_for(dialog, GTK_WINDOW(parent_window));
+        }
+        gtk_window_set_modal(dialog, TRUE);
+        gtk_window_present(dialog);
+    }
 
-    root = gtk_builder_get_object(builder, "about_dialog");
-
-    GtkAboutDialog* dialog= GTK_ABOUT_DIALOG(root);
-    
-    gtk_dialog_run(GTK_DIALOG(dialog));
-
-    gtk_widget_destroy(GTK_WIDGET( dialog));
-    
-    g_signal_connect (dialog, "destroy", G_CALLBACK(gtk_main_quit), NULL);
-
+    g_object_unref(builder);
 }

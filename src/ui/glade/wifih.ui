@@ -1,560 +1,290 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.40.0 -->
 <interface>
-  <requires lib="gtk+" version="3.20"/>
+  <requires lib="gtk" version="4.0"/>
   <object class="GtkApplicationWindow" id="window">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
     <property name="title" translatable="yes">Wi Hotspot</property>
     <child>
       <object class="GtkBox">
-        <property name="visible">True</property>
-        <property name="can-focus">False</property>
-        <property name="margin-left">5</property>
-        <property name="margin-right">10</property>
+        <property name="margin-start">8</property>
+        <property name="margin-end">10</property>
+        <property name="margin-top">8</property>
+        <property name="margin-bottom">8</property>
         <property name="orientation">vertical</property>
-        <property name="spacing">5</property>
+        <property name="spacing">8</property>
         <child>
           <object class="GtkBox">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-            <property name="spacing">3</property>
+            <property name="spacing">6</property>
             <property name="homogeneous">True</property>
             <child>
               <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="halign">start</property>
-                <property name="margin-left">10</property>
+                <property name="margin-start">10</property>
                 <property name="label" translatable="yes">SSID</property>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">2</property>
-                <property name="position">0</property>
-              </packing>
             </child>
             <child>
-              <object class="GtkEntry" id="entry_ssid">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">2</property>
-                <property name="position">1</property>
-              </packing>
+              <object class="GtkEntry" id="entry_ssid"/>
             </child>
             <child>
               <object class="GtkBox">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="margin-left">20</property>
+                <property name="margin-start">20</property>
                 <property name="spacing">10</property>
                 <child>
                   <object class="GtkLabel">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
                     <property name="label" translatable="yes">Password</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkCheckButton" id="cb_open">
                     <property name="label" translatable="yes">Open</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="receives-default">False</property>
                     <property name="halign">start</property>
-                    <property name="margin-left">10</property>
-                    <property name="draw-indicator">True</property>
+                    <property name="margin-start">10</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
                 </child>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">2</property>
-              </packing>
             </child>
             <child>
-              <object class="GtkEntry" id="entry_pass">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">2</property>
-                <property name="position">3</property>
-              </packing>
+              <object class="GtkEntry" id="entry_pass"/>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="padding">5</property>
-            <property name="position">0</property>
-          </packing>
         </child>
         <child>
           <object class="GtkBox">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
+            <property name="spacing">6</property>
             <property name="homogeneous">True</property>
             <child>
               <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="halign">start</property>
-                <property name="margin-left">10</property>
+                <property name="margin-start">10</property>
                 <property name="label" translatable="yes">Wifi interface</property>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">2</property>
-                <property name="position">0</property>
-              </packing>
             </child>
             <child>
-              <object class="GtkComboBoxText" id="combo_wifi">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">2</property>
-                <property name="position">1</property>
-              </packing>
+              <object class="GtkDropDown" id="combo_wifi"/>
             </child>
             <child>
               <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="halign">start</property>
-                <property name="margin-left">20</property>
+                <property name="margin-start">20</property>
                 <property name="label" translatable="yes">Internet interface</property>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">2</property>
-                <property name="position">2</property>
-              </packing>
             </child>
             <child>
-              <object class="GtkComboBoxText" id="combo_internet">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">2</property>
-                <property name="position">3</property>
-              </packing>
+              <object class="GtkDropDown" id="combo_internet"/>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="padding">10</property>
-            <property name="position">1</property>
-          </packing>
         </child>
         <child>
-          <object class="GtkSeparator">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">2</property>
-          </packing>
+          <object class="GtkSeparator"/>
         </child>
         <child>
           <object class="GtkExpander">
-            <property name="visible">True</property>
-            <property name="can-focus">True</property>
-            <property name="label-fill">True</property>
             <property name="resize-toplevel">True</property>
             <child>
               <object class="GtkScrolledWindow">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
                 <property name="hscrollbar-policy">never</property>
-                <property name="shadow-type">in</property>
+                <property name="has-frame">True</property>
                 <property name="min-content-height">160</property>
                 <property name="propagate-natural-height">True</property>
                 <child>
-                  <object class="GtkViewport">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="margin-start">6</property>
+                    <property name="margin-end">6</property>
                     <child>
-                      <object class="GtkBox">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="orientation">vertical</property>
+                      <object class="GtkGrid">
+                        <property name="margin-top">10</property>
+                        <property name="margin-bottom">5</property>
+                        <property name="row-spacing">10</property>
+                        <property name="column-spacing">6</property>
+                        <property name="column-homogeneous">True</property>
                         <child>
-                          <!-- n-columns=4 n-rows=12 -->
-                          <object class="GtkGrid">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="margin-top">10</property>
-                            <property name="margin-bottom">5</property>
-                            <property name="row-spacing">10</property>
-                            <property name="column-homogeneous">True</property>
-                            <child>
-                              <object class="GtkRadioButton" id="rb_freq_2">
-                                <property name="label" translatable="yes">2.4Ghz</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">rb_freq_auto</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">2</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="rb_freq_auto">
-                                <property name="label" translatable="yes">Auto</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="active">True</property>
-                                <property name="group">rb_freq_5</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">1</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkLabel">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="halign">start</property>
-                                <property name="label" translatable="yes">Frequency band</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="rb_freq_5">
-                                <property name="label" translatable="yes">5Ghz</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">rb_freq_auto</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">3</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_hidden">
-                                <property name="label" translatable="yes">Hidden</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">1</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_psk">
-                                <property name="label" translatable="yes">Use psk</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">2</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_random_mac">
-                                <property name="label" translatable="yes">Random MAC</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">3</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_mac">
-                                <property name="label" translatable="yes">Set MAC</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">4</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkEntry" id="entry_mac">
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="halign">start</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">1</property>
-                                <property name="top-attach">4</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_novirt">
-                                <property name="label" translatable="yes">No Virt</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="tooltip-text" translatable="yes">Do not create virtual interface</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">5</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_channel">
-                                <property name="label" translatable="yes">Channel</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">6</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkEntry" id="entry_channel">
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="halign">start</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">1</property>
-                                <property name="top-attach">6</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_gateway">
-                                <property name="label" translatable="yes">Gateway</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">7</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkEntry" id="entry_gateway">
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="halign">start</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">1</property>
-                                <property name="top-attach">7</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_mac_filter">
-                                <property name="label" translatable="yes">Mac Filter</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">8</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkTextView" id="tv_mac_filter">
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="accepts-tab">False</property>
-                                <property name="input-hints">GTK_INPUT_HINT_UPPERCASE_CHARS | GTK_INPUT_HINT_NONE</property>
-                                <property name="monospace">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">1</property>
-                                <property name="top-attach">8</property>
-                                <property name="height">2</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_ieee80211n">
-                                <property name="label" translatable="yes">IEEE 802.11n</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">10</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_no_haveged">
-                                <property name="label">No Haveged</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">11</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_ieee80211ac">
-                                <property name="label" translatable="yes">IEEE 802.11ac</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">1</property>
-                                <property name="top-attach">10</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkCheckButton" id="cb_ieee80211ax">
-                                <property name="label" translatable="yes">IEEE 802.11ax</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">2</property>
-                                <property name="top-attach">10</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
+                          <object class="GtkLabel">
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">Frequency band</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">2</property>
-                          </packing>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">0</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="rb_freq_auto">
+                            <property name="label" translatable="yes">Auto</property>
+                            <property name="active">True</property>
+                          </object>
+                          <layout>
+                            <property name="column">1</property>
+                            <property name="row">0</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="rb_freq_2">
+                            <property name="label" translatable="yes">2.4Ghz</property>
+                            <property name="group">rb_freq_auto</property>
+                          </object>
+                          <layout>
+                            <property name="column">2</property>
+                            <property name="row">0</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="rb_freq_5">
+                            <property name="label" translatable="yes">5Ghz</property>
+                            <property name="group">rb_freq_auto</property>
+                          </object>
+                          <layout>
+                            <property name="column">3</property>
+                            <property name="row">0</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_hidden">
+                            <property name="label" translatable="yes">Hidden</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">1</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_psk">
+                            <property name="label" translatable="yes">Use psk</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">2</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_random_mac">
+                            <property name="label" translatable="yes">Random MAC</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">3</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_mac">
+                            <property name="label" translatable="yes">Set MAC</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">4</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkEntry" id="entry_mac">
+                            <property name="halign">start</property>
+                          </object>
+                          <layout>
+                            <property name="column">1</property>
+                            <property name="row">4</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_novirt">
+                            <property name="label" translatable="yes">No Virt</property>
+                            <property name="tooltip-text" translatable="yes">Do not create virtual interface</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">5</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_channel">
+                            <property name="label" translatable="yes">Channel</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">6</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkEntry" id="entry_channel">
+                            <property name="halign">start</property>
+                          </object>
+                          <layout>
+                            <property name="column">1</property>
+                            <property name="row">6</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_gateway">
+                            <property name="label" translatable="yes">Gateway</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">7</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkEntry" id="entry_gateway">
+                            <property name="halign">start</property>
+                          </object>
+                          <layout>
+                            <property name="column">1</property>
+                            <property name="row">7</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_mac_filter">
+                            <property name="label" translatable="yes">Mac Filter</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">8</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkTextView" id="tv_mac_filter">
+                            <property name="accepts-tab">False</property>
+                            <property name="input-hints">uppercase-chars</property>
+                            <property name="monospace">True</property>
+                          </object>
+                          <layout>
+                            <property name="column">1</property>
+                            <property name="row">8</property>
+                            <property name="row-span">2</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_ieee80211n">
+                            <property name="label" translatable="yes">IEEE 802.11n</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">10</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_ieee80211ac">
+                            <property name="label" translatable="yes">IEEE 802.11ac</property>
+                          </object>
+                          <layout>
+                            <property name="column">1</property>
+                            <property name="row">10</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_ieee80211ax">
+                            <property name="label" translatable="yes">IEEE 802.11ax</property>
+                          </object>
+                          <layout>
+                            <property name="column">2</property>
+                            <property name="row">10</property>
+                          </layout>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="cb_no_haveged">
+                            <property name="label">No Haveged</property>
+                          </object>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">11</property>
+                          </layout>
                         </child>
                       </object>
                     </child>
@@ -564,174 +294,79 @@
             </child>
             <child type="label">
               <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Advanced</property>
               </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">3</property>
-          </packing>
         </child>
         <child>
           <object class="GtkExpander">
-            <property name="visible">True</property>
-            <property name="can-focus">True</property>
+            <property name="vexpand">True</property>
             <child>
               <object class="GtkScrolledWindow">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="shadow-type">in</property>
+                <property name="has-frame">True</property>
                 <property name="min-content-height">100</property>
                 <child>
-                  <object class="GtkViewport">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">6</property>
+                    <property name="margin-start">4</property>
+                    <property name="margin-end">4</property>
+                    <property name="margin-top">4</property>
+                    <property name="margin-bottom">4</property>
                     <child>
-                      <object class="GtkBox">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="orientation">vertical</property>
+                      <object class="GtkGrid">
+                        <property name="column-homogeneous">True</property>
                         <child>
-                          <!-- n-columns=4 n-rows=3 -->
-                          <object class="GtkGrid">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="column-homogeneous">True</property>
-                            <child>
-                              <object class="GtkLabel">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="label" translatable="yes">Number</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">0</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkLabel">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="label" translatable="yes">Hostname</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">1</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkLabel">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="label" translatable="yes">IP</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">2</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkLabel">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="label" translatable="yes">MAC</property>
-                              </object>
-                              <packing>
-                                <property name="left-attach">3</property>
-                                <property name="top-attach">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Number</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
+                          <layout>
+                            <property name="column">0</property>
+                            <property name="row">0</property>
+                          </layout>
                         </child>
                         <child>
-                          <!-- n-columns=3 n-rows=3 -->
-                          <object class="GtkGrid" id="grid_devices">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="row-homogeneous">True</property>
-                            <property name="column-homogeneous">True</property>
-                            <property name="baseline-row">1</property>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
-                            <child>
-                              <placeholder/>
-                            </child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Hostname</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
+                          <layout>
+                            <property name="column">1</property>
+                            <property name="row">0</property>
+                          </layout>
                         </child>
                         <child>
-                          <object class="GtkButton" id="button_refresh">
-                            <property name="label" translatable="yes">Refresh</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">True</property>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">IP</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="pack-type">end</property>
-                            <property name="position">2</property>
-                          </packing>
+                          <layout>
+                            <property name="column">2</property>
+                            <property name="row">0</property>
+                          </layout>
                         </child>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">MAC</property>
+                          </object>
+                          <layout>
+                            <property name="column">3</property>
+                            <property name="row">0</property>
+                          </layout>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkGrid" id="grid_devices">
+                        <property name="row-homogeneous">True</property>
+                        <property name="column-homogeneous">True</property>
+                        <property name="baseline-row">1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="button_refresh">
+                        <property name="label" translatable="yes">Refresh</property>
+                        <property name="valign">end</property>
+                        <property name="vexpand">True</property>
                       </object>
                     </child>
                   </object>
@@ -740,167 +375,86 @@
             </child>
             <child type="label">
               <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Connected devices</property>
               </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="position">4</property>
-          </packing>
         </child>
         <child>
           <object class="GtkBox">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
             <property name="halign">end</property>
+            <property name="spacing">10</property>
+            <property name="margin-top">4</property>
+            <property name="margin-bottom">4</property>
             <child>
               <object class="GtkButton" id="button_about">
                 <property name="label" translatable="yes">About</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
+                <property name="margin-end">24</property>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">48</property>
-                <property name="position">0</property>
-              </packing>
             </child>
             <child>
               <object class="GtkButton" id="button_qr">
                 <property name="label" translatable="yes">Open QR</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="button_create_hp">
-                <property name="label" translatable="yes">Create hotspot</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="halign">end</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">10</property>
-                <property name="pack-type">end</property>
-                <property name="position">2</property>
-              </packing>
             </child>
             <child>
               <object class="GtkButton" id="button_stop_hp">
                 <property name="label" translatable="yes">Stop</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="halign">end</property>
+                <style>
+                  <class name="stop_button"/>
+                </style>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="padding">10</property>
-                <property name="position">3</property>
-              </packing>
+            </child>
+            <child>
+              <object class="GtkButton" id="button_create_hp">
+                <property name="label" translatable="yes">Create hotspot</property>
+              </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="padding">10</property>
-            <property name="position">5</property>
-          </packing>
         </child>
         <child>
           <object class="GtkProgressBar" id="progress_bar">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-            <property name="margin-left">10</property>
-            <property name="margin-right">10</property>
+            <property name="margin-start">10</property>
+            <property name="margin-end">10</property>
             <property name="margin-top">1</property>
             <property name="margin-bottom">1</property>
             <property name="pulse-step">0.20</property>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">6</property>
-          </packing>
         </child>
         <child>
-          <object class="GtkSeparator">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">7</property>
-          </packing>
+          <object class="GtkSeparator"/>
         </child>
         <child>
           <object class="GtkBox">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
             <property name="margin-bottom">5</property>
             <property name="orientation">vertical</property>
+            <property name="spacing">4</property>
             <child>
               <object class="GtkLabel" id="label_status">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="halign">start</property>
-                <property name="margin-left">5</property>
+                <property name="margin-start">5</property>
                 <property name="margin-top">1</property>
                 <property name="margin-bottom">1</property>
                 <property name="label" translatable="yes">Running status</property>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
             </child>
             <child>
               <object class="GtkLabel" id="label_input_error">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="halign">center</property>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">2</property>
-              </packing>
             </child>
             <child>
               <object class="GtkExpander" id="expander_log">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="margin-left">5</property>
-                <property name="margin-right">5</property>
+                <property name="margin-start">5</property>
+                <property name="margin-end">5</property>
                 <property name="margin-top">2</property>
+                <property name="vexpand">True</property>
                 <child>
                   <object class="GtkScrolledWindow" id="scroll_log">
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
                     <property name="min-content-height">160</property>
-                    <property name="shadow-type">in</property>
+                    <property name="has-frame">True</property>
                     <child>
                       <object class="GtkTextView" id="textview_log">
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
                         <property name="editable">False</property>
                         <property name="cursor-visible">False</property>
                         <property name="monospace">True</property>
@@ -913,25 +467,12 @@
                 </child>
                 <child type="label">
                   <object class="GtkLabel">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
                     <property name="label" translatable="yes">Log</property>
                   </object>
                 </child>
               </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">3</property>
-              </packing>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="pack-type">end</property>
-            <property name="position">8</property>
-          </packing>
         </child>
       </object>
     </child>

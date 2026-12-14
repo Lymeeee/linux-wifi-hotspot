@@ -28,32 +28,39 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
  */
 
-
-
 #include <gtk/gtk.h>
 #include "qr_ui.h"
 
-static GtkBuilder *builder;
-static GError *error = NULL;
+void open_qr(GtkWidget *widget, gpointer parent_window, char *image_path) {
+    (void) widget;
+    GError *error = NULL;
+    GtkBuilder *builder = gtk_builder_new();
 
-void open_qr(GtkWidget *widget, gpointer root,char* image_path) {
+    if (!gtk_builder_add_from_resource(builder, "/org/gtk/wihotspot/qr.glade", &error)) {
+        g_warning("Failed to load qr.glade: %s", error ? error->message : "unknown error");
+        g_clear_error(&error);
+        g_object_unref(builder);
+        return;
+    }
 
-    builder = gtk_builder_new();
-    //Load ui description from built resource - need to generate compiled source with glib-compile-resource
-    gtk_builder_add_from_resource(builder,"/org/gtk/wihotspot/qr.glade",&error);
+    GtkWindow *dialog = GTK_WINDOW(gtk_builder_get_object(builder, "dialog_qr"));
+    GtkPicture *qr_picture = GTK_PICTURE(gtk_builder_get_object(builder, "image_qr"));
+    GtkButton *close_btn = GTK_BUTTON(gtk_builder_get_object(builder, "button_qr_close"));
 
-    root = gtk_builder_get_object(builder, "dialog_qr");
+    if (qr_picture != NULL && image_path != NULL) {
+        gtk_picture_set_filename(qr_picture, image_path);
+    }
 
-    GtkImage* qr_image = (GtkImage *) gtk_builder_get_object(builder, "image_qr");
+    if (dialog != NULL) {
+        if (close_btn != NULL) {
+            g_signal_connect_swapped(close_btn, "clicked", G_CALLBACK(gtk_window_destroy), dialog);
+        }
+        if (parent_window != NULL && GTK_IS_WINDOW(parent_window)) {
+            gtk_window_set_transient_for(dialog, GTK_WINDOW(parent_window));
+        }
+        gtk_window_set_modal(dialog, TRUE);
+        gtk_window_present(dialog);
+    }
 
-    gtk_image_set_from_file(qr_image,image_path);
-
-    GtkDialog* dialog= GTK_DIALOG(root);
-    
-    gtk_dialog_run(GTK_DIALOG(dialog));
-
-    gtk_widget_destroy(GTK_WIDGET( dialog));
-    
-    g_signal_connect (dialog, "destroy", G_CALLBACK(gtk_main_quit), NULL);
-
+    g_object_unref(builder);
 }
