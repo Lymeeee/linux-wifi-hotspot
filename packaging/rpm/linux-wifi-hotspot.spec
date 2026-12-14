@@ -1,6 +1,6 @@
 Name:           linux-wifi-hotspot
 Version:        5.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Feature-rich WiFi hotspot creator for Linux (GTK4)
 
 License:        BSD-2-Clause
@@ -76,6 +76,9 @@ make install DESTDIR=%{buildroot} PREFIX=%{_prefix}
 %{_datadir}/polkit-1/rules.d/90-org.opensuse.policykit.wihotspot.rules
 
 %changelog
+* Mon Dec 14 2026 Lymeeee <Lymeeee@users.noreply.github.com> - 5.0.0-2
+- Fix GTK4 <layout> element placement in wifih.ui
+
 * Mon Dec 14 2026 Lymeeee <Lymeeee@users.noreply.github.com> - 5.0.0-1
 - Migrate GUI from GTK3 to GTK4
 - Add RPM packaging and aarch64 CI build

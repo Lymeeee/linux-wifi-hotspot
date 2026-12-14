@@ -102,189 +102,189 @@
                           <object class="GtkLabel">
                             <property name="halign">start</property>
                             <property name="label" translatable="yes">Frequency band</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="rb_freq_auto">
                             <property name="label" translatable="yes">Auto</property>
                             <property name="active">True</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">1</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="rb_freq_2">
                             <property name="label" translatable="yes">2.4Ghz</property>
                             <property name="group">rb_freq_auto</property>
+                            <layout>
+                              <property name="column">2</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">2</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="rb_freq_5">
                             <property name="label" translatable="yes">5Ghz</property>
                             <property name="group">rb_freq_auto</property>
+                            <layout>
+                              <property name="column">3</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">3</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_hidden">
                             <property name="label" translatable="yes">Hidden</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">1</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">1</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_psk">
                             <property name="label" translatable="yes">Use psk</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">2</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">2</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_random_mac">
                             <property name="label" translatable="yes">Random MAC</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">3</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">3</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_mac">
                             <property name="label" translatable="yes">Set MAC</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">4</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">4</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkEntry" id="entry_mac">
                             <property name="halign">start</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">4</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">1</property>
-                            <property name="row">4</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_novirt">
                             <property name="label" translatable="yes">No Virt</property>
                             <property name="tooltip-text" translatable="yes">Do not create virtual interface</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">5</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">5</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_channel">
                             <property name="label" translatable="yes">Channel</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">6</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">6</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkEntry" id="entry_channel">
                             <property name="halign">start</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">6</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">1</property>
-                            <property name="row">6</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_gateway">
                             <property name="label" translatable="yes">Gateway</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">7</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">7</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkEntry" id="entry_gateway">
                             <property name="halign">start</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">7</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">1</property>
-                            <property name="row">7</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_mac_filter">
                             <property name="label" translatable="yes">Mac Filter</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">8</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">8</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkTextView" id="tv_mac_filter">
                             <property name="accepts-tab">False</property>
                             <property name="input-hints">uppercase-chars</property>
                             <property name="monospace">True</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">8</property>
+                              <property name="row-span">2</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">1</property>
-                            <property name="row">8</property>
-                            <property name="row-span">2</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_ieee80211n">
                             <property name="label" translatable="yes">IEEE 802.11n</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">10</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">10</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_ieee80211ac">
                             <property name="label" translatable="yes">IEEE 802.11ac</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">10</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">1</property>
-                            <property name="row">10</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_ieee80211ax">
                             <property name="label" translatable="yes">IEEE 802.11ax</property>
+                            <layout>
+                              <property name="column">2</property>
+                              <property name="row">10</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">2</property>
-                            <property name="row">10</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="cb_no_haveged">
                             <property name="label">No Haveged</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">11</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">11</property>
-                          </layout>
                         </child>
                       </object>
                     </child>
@@ -320,38 +320,38 @@
                         <child>
                           <object class="GtkLabel">
                             <property name="label" translatable="yes">Number</property>
+                            <layout>
+                              <property name="column">0</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">0</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkLabel">
                             <property name="label" translatable="yes">Hostname</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">1</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkLabel">
                             <property name="label" translatable="yes">IP</property>
+                            <layout>
+                              <property name="column">2</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">2</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                         <child>
                           <object class="GtkLabel">
                             <property name="label" translatable="yes">MAC</property>
+                            <layout>
+                              <property name="column">3</property>
+                              <property name="row">0</property>
+                            </layout>
                           </object>
-                          <layout>
-                            <property name="column">3</property>
-                            <property name="row">0</property>
-                          </layout>
                         </child>
                       </object>
                     </child>
