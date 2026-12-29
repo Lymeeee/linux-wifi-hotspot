@@ -1,6 +1,6 @@
 Name:           linux-wifi-hotspot
 Version:        5.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Feature-rich WiFi hotspot creator for Linux (GTK4 / libadwaita)
 
 License:        BSD-2-Clause
@@ -79,6 +79,11 @@ make install DESTDIR=%{buildroot} PREFIX=%{_prefix}
 %{_datadir}/polkit-1/rules.d/90-org.opensuse.policykit.wihotspot.rules
 
 %changelog
+* Tue Dec 29 2026 Lymeeee <Lymeeee@users.noreply.github.com> - 5.0.0-4
+- Fix desktop entry StartupWMClass to match GTK4/libadwaita app_id
+  (org.gtk.wihotspot) and clean up Exec/Categories/Keywords so GNOME Shell
+  displays the wihotspot app icon and localized name in the dock
+
 * Mon Dec 14 2026 Lymeeee <Lymeeee@users.noreply.github.com> - 5.0.0-3
 - Redesign GUI with libadwaita (GNOME/Nautilus style)
 - Add gettext i18n and Simplified Chinese (zh_CN) translation
